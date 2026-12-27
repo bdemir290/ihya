@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>İhya çizgi roman</title>
+<meta name="claude:search" content="İhya adlı Türkçe siyah beyaz çizgi romanın okuma sitesi. Bölüm listesinden bir bölüm seçilir ve sayfalar tek sayfa, çift sayfa ya da aşağı kaydırarak okunur; kalınan yer hatırlanır. Siyah gökyüzü ve beyaz deniz çizimli bir giriş, kapaklı bölüm listesi ve koyu bir okuma ekranı vardır. Çizgi roman okuyucu, çizgi roman sitesi, webtoon okuma sayfası.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--siyah:#000;--beyaz:#fff;--gri:#5c5c5c;--cizgi:#d4d4d4;--kirmizi:#c0161b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--beyaz);color:var(--siyah);font:16px/1.55 Archivo,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,h3,p,ol{margin:0;padding:0}
+button,select{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--kirmizi);outline-offset:2px}
+.ic{width:min(1160px,100% - 32px);margin-inline:auto}
+
+/* giriş: çizimin ufuk çizgisi tam ortada, siyah gök ve beyaz deniz sayfanın iki yanına uzar */
+.giris{background:linear-gradient(#000 50%,#fff 50%)}
+.giris .ic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,540px);grid-template-rows:1fr 1fr;column-gap:48px}
+.giris .resim{grid-column:2;grid-row:1/3;width:100%;height:auto}
+.ad{color:#fff;align-self:end;padding-bottom:36px}
+.ad h1{display:flex;align-items:center;gap:36px}
+.ad h1 img:first-child{width:min(300px,52%)}
+.ad h1 img:last-child{width:min(170px,30%)}
+.ad p{margin-top:20px;color:#d6d6d6}
+.ozet{padding-top:32px}
+.ozet p{max-width:46ch;font-size:17px}
+.dugmeler{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.dugme{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#000;color:#fff;border:2px solid #000;font-weight:700;text-decoration:none;cursor:pointer}
+.dugme:hover{background:var(--kirmizi);border-color:var(--kirmizi)}
+.dugme.bos{background:#fff;color:#000}
+.dugme.bos:hover{background:#000;color:#fff;border-color:#000}
+
+.liste{border-top:2px solid #000;padding-block:32px 56px}
+.liste header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
+h2{font-size:28px;line-height:1.1}
+.sira{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#bolumListe{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+#bolumListe a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding-block:20px;border-bottom:1px solid var(--cizgi);text-decoration:none;height:100%}
+#bolumListe img{width:112px;height:168px}
+#bolumListe h3{font-size:20px;line-height:1.2;margin-top:2px}
+#bolumListe a:hover h3{text-decoration:underline;text-underline-offset:4px}
+#bolumListe p{margin-top:8px}
+#bolumListe small{display:block;font-size:14px;color:var(--gri)}
+#bolumListe .durum{margin-top:10px}
+#bolumListe .suruyor{color:var(--kirmizi);font-weight:700}
+.siradaki{margin-top:24px;color:var(--gri)}
+.alt{background:#000;color:#d6d6d6;padding-block:28px}
+.alt .ic{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
+
+/* okuma ekranı */
+#oku{position:fixed;inset:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:#161616;color:#fff}
+.cubuk{display:flex;align-items:center;gap:8px;padding:6px 12px;background:#000}
+#oku.sade .cubuk{display:none}
+#oku.sade{grid-template-rows:minmax(0,1fr)}
+.cubuk a,.cubuk button,.cubuk select{min-height:44px;padding:0 12px;background:#000;color:#fff;border:1px solid #4a4a4a;border-radius:0;font-size:16px;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.cubuk a:hover,.cubuk button:hover:not(:disabled),.cubuk select:hover{border-color:#fff}
+.cubuk button:disabled{opacity:.4;cursor:default}
+.cubuk button[aria-pressed=true]{background:#fff;color:#000}
+#oku .cubuk a,.cubuk button,#secMod{flex:none}
+#secBolum{flex:0 1 300px;text-overflow:ellipsis}
+.cubuk .bosluk{flex:1}
+#kaydirac{flex:1;height:44px;accent-color:#fff;cursor:pointer}
+#kac{min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
+#sayfalar{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none;outline-offset:-3px}
+#sayfalar::-webkit-scrollbar{display:none}
+#sayfalar li{flex:0 0 100%;height:100%;display:grid;place-content:center;place-items:center;grid-template:minmax(0,100%)/minmax(0,100%);overflow:hidden}
+#sayfalar li.dur{scroll-snap-align:start;scroll-snap-stop:always}
+#sayfalar img{max-width:100%;max-height:100%;width:auto;height:100%;object-fit:contain;aspect-ratio:2/3}
+#sayfalar.cift li:not(.tam){flex-basis:50%}
+#sayfalar.cift li.sol{justify-items:end}
+#sayfalar.cift li.sag{justify-items:start}
+#sayfalar.dikey{display:block;overflow-y:auto;overflow-x:hidden;scroll-snap-type:none;scrollbar-width:thin}
+#sayfalar.dikey li{display:block;height:auto;width:min(100%,900px);margin:0 auto 8px}
+#sayfalar.dikey img{width:100%;height:auto;max-height:none}
+#sayfalar.buyuk li:not(.son){display:block;overflow:auto}
+#sayfalar.buyuk li:not(.son) img{width:min(200%,1300px);max-width:none;max-height:none;height:auto;margin-inline:auto}
+#sayfalar.dikey.buyuk li:not(.son){width:min(100%,1300px)}
+#sayfalar .hata{background:#fff;color:#000;padding:20px;text-align:center}
+#sayfalar li.son{padding:24px;grid-template:auto/minmax(0,1fr);text-align:center}
+#sayfalar.dikey li.son{padding-block:64px}
+.son h2{margin-bottom:20px}
+#sayfalar .son img{width:180px;height:270px;margin:0 auto 14px}
+.son .dugmeler{justify-content:center}
+.son .dugme{background:#fff;color:#000;border-color:#fff}
+.son .dugme.bos{background:none;color:#fff}
+.son .dugme:hover{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff}
+
+@media(max-width:860px){
+ .giris{background:none}
+ .giris .ic{display:block;width:auto}
+ .ad{background:#000;padding:36px 16px 20px}
+ .ad h1{justify-content:center}
+ .ad h1 img:first-child{width:min(230px,50%)}
+ .ad h1 img:last-child{width:min(130px,28%)}
+ .ad p{text-align:center}
+ .gok{background:linear-gradient(#000 50%,#fff 50%)}
+ .giris .resim{width:min(100%,440px);margin-inline:auto}
+ .ozet{padding:20px 16px 36px;max-width:600px;margin-inline:auto}
+ #bolumListe{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:861px){.gok{display:contents}}
+@media(max-width:700px){
+ .genis{display:none!important}
+ .cubuk{padding:6px 8px;gap:6px}
+ .cubuk a,.cubuk button,.cubuk select{padding:0 9px}
+ .cubuk .bosluk{display:none}
+ #secBolum{flex:1 1 0}
+ #secMod{width:112px}
+}
+</style>
+</head>
+<body>
+
+<div id="ana">
+ <section class="giris"><div class="ic">
+  <div class="ad">
+   <h1><img src="gorsel/ihya.webp" width="640" height="360" alt="İhya"><img src="gorsel/ihya-osmanlica.webp" width="390" height="290" alt="احیا"></h1>
+   <p>Siyah beyaz çizgi roman. <span id="toplam"></span></p>
+  </div>
+  <div class="gok"><img class="resim" src="gorsel/giris.webp" width="1248" height="1572" alt="Ayın önünde, denizin içinde gözleri kapalı bir kadın. Kıyıdaki bankta sırtı dönük bir adam oturuyor."></div>
+  <div class="ozet">
+   <p>Her sabah yedide aynı alarm, aynı yol, aynı masa. Onu bekleyen kimse yok. Bir gece rüyasında bir kadın görür ve onu yeniden görebilmek için uykuya sığınır. Adını, geçmişini, kim olduğunu aradıkça yolu çok eski bir hikâyeye çıkar.</p>
+   <div class="dugmeler"><a class="dugme" id="basla" href="#bolum-1">Okumaya başla</a><a class="dugme bos" href="#bolumler">Bölümler</a></div>
+  </div>
+ </div></section>
+
+ <section class="liste" id="bolumler"><div class="ic">
+  <header><h2>Bölümler</h2><button class="sira" id="sirala" type="button">Son bölüm üstte</button></header>
+  <ol id="bolumListe"></ol>
+  <p class="siradaki">Sıradaki: 5. bölüm, On Bir Dakika. Çiziliyor.</p>
+ </div></section>
+
+ <footer class="alt"><div class="ic"><span>İhya soldan sağa okunur.</span><span>Kaldığın yer bu tarayıcıda saklanır.</span></div></footer>
+</div>
+
+<main id="oku" hidden>
+ <div class="cubuk">
+  <a href="#bolumler" aria-label="Bölüm listesine dön">Geri</a>
+  <select id="secBolum" aria-label="Bölüm seç"></select>
+  <span class="bosluk"></span>
+  <select id="secMod" aria-label="Okuma biçimi"><option value="tek">Tek sayfa</option><option value="cift">Çift sayfa</option><option value="dikey">Aşağı kaydır</option></select>
+  <button id="buyut" type="button" aria-pressed="false">Büyüt</button>
+  <button id="tamEkran" class="genis" type="button">Tam ekran</button>
+ </div>
+ <ol id="sayfalar" tabindex="0" aria-label="Sayfalar"></ol>
+ <div class="cubuk">
+  <button id="onceki" type="button">Önceki</button>
+  <input id="kaydirac" type="range" min="0" value="0" aria-label="Sayfaya git">
+  <span id="kac" aria-live="polite"></span>
+  <button id="sonraki" type="button">Sonraki</button>
+ </div>
+</main>
+
+<script>
+{
+// Yeni bölüm eklemek için buraya satır ekle; son: kapaktan sonraki sayfa sayısı
+const BOLUM=[
+ {no:1,ad:'Beni Bekleyen Yok',son:24,ozet:'Her günü aynı geçen bir adam, rüyasında gördüğü kadının izini sürmeye başlar.'},
+ {no:2,ad:'Bölük Pörçük',son:19,ozet:'Rüyalar geri döner. Ama kadın her seferinde biraz daha unutmuştur.'},
+ {no:3,ad:'Siyah Mürekkep',son:19,ozet:'Haritada olmayan bir sokak ve yüz yıldır kimsenin sormadığı bir kitap.'},
+ {no:4,ad:'Tek Gözlüler',son:18,ozet:'Kitabın açıldığını fark edenler vardır. Yüzleri yoktur, tek gözleri vardır.'}
+];
+const $=i=>document.getElementById(i), iki=n=>String(n).padStart(2,'0');
+const ANAHTAR='ihya-okuma';
+let kayit={mod:'tek',yer:{},bitti:[],son:0};
+try{kayit=Object.assign(kayit,JSON.parse(localStorage.getItem(ANAHTAR)||'{}'))}catch{}
+const sakla=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit))}catch{}};
+const yerAdi=s=>s?'sayfa '+s:'kapak';
+
+let ters=false;
+function anaCiz(){
+ $('toplam').textContent=`${BOLUM.length} bölüm, ${BOLUM.reduce((t,b)=>t+b.son+1,0)} sayfa.`;
+ $('bolumListe').innerHTML=(ters?[...BOLUM].reverse():BOLUM).map(b=>{
+  const s=kayit.yer[b.no], durum=kayit.bitti.includes(b.no)?'<small class="durum">Okundu</small>':s?`<small class="durum suruyor">Kaldığın yer: ${yerAdi(s)}</small>`:'';
+  return `<li><a href="#bolum-${b.no}"><img src="gorsel/kapak-${b.no}.webp" width="480" height="720" alt="" loading="lazy"><div><small>${b.no}. bölüm, ${b.son+1} sayfa</small><h3>${b.ad}</h3><p>${b.ozet}</p>${durum}</div></a></li>`}).join('');
+ $('sirala').textContent=ters?'İlk bölüm üstte':'Son bölüm üstte';
+ let b=BOLUM.find(x=>x.no===kayit.son), d=$('basla');
+ if(b&&kayit.bitti.includes(b.no)&&!kayit.yer[b.no]) b=BOLUM.find(x=>x.no===b.no+1);
+ d.href='#bolum-'+(b?b.no:1);
+ d.textContent=!b?'Okumaya başla':kayit.yer[b.no]?`Devam et: ${b.no}. bölüm, ${yerAdi(kayit.yer[b.no])}`:`${b.no}. bölümü oku`;
+}
+
+const liste=$('sayfalar'); let B=null, li=[], simdi=0;
+function duzen(){            // çift sayfada eşleri ve durakları belirler
+ const cift=kayit.mod==='cift';
+ liste.className=kayit.mod+($('buyut').getAttribute('aria-pressed')==='true'?' buyuk':'');
+ li.forEach((e,i)=>{
+  const tam=i===0||i>B.son||(i===B.son&&i%2===1);
+  e.className=(i>B.son?'son ':'')+(tam?'tam ':i%2?'sol ':'sag ')+(!cift||tam||i%2?'dur':'');
+ });
+}
+function yukle(i){for(let j=Math.max(0,i-2);j<=Math.min(B.son,i+4);j++){const g=li[j].querySelector('img');if(g&&!g.src)g.src=g.dataset.src}}
+function hataliysa(e){
+ const g=e.target; if(g.tagName!=='IMG'||!g.dataset.src)return;
+ const d=document.createElement('button');d.type='button';d.className='hata';d.textContent='Sayfa yüklenemedi. Yeniden dene';
+ d.onclick=o=>{o.stopPropagation();g.hidden=false;g.src=g.dataset.src+'?'+Date.now();d.remove()};g.hidden=true;g.after(d);
+}
+liste.addEventListener('error',hataliysa,true);
+function yaz(){
+ const son=simdi>B.son, cift=kayit.mod==='cift'&&li[simdi].classList.contains('sol');
+ $('kac').textContent=son?'Bitti':simdi===0?'Kapak':cift?`${simdi}-${simdi+1} / ${B.son}`:`${simdi} / ${B.son}`;
+ $('kaydirac').value=Math.min(simdi,B.son);
+ $('kaydirac').setAttribute('aria-valuetext',$('kac').textContent);
+ $('onceki').disabled=simdi===0; $('sonraki').disabled=son;
+ kayit.son=B.no;
+ if(son){delete kayit.yer[B.no];if(!kayit.bitti.includes(B.no))kayit.bitti.push(B.no)}else kayit.yer[B.no]=simdi;
+ sakla(); yukle(simdi);
+}
+function git(i){
+ i=Math.max(0,Math.min(li.length-1,i));
+ while(i>0&&!li[i].classList.contains('dur'))i--;
+ simdi=i;
+ if(kayit.mod==='dikey')liste.scrollTo({top:li[i].offsetTop-liste.offsetTop,behavior:'instant'});
+ else liste.scrollTo({left:li[i].offsetLeft-liste.offsetLeft,behavior:'instant'});
+ yaz();
+}
+const adim=y=>{let i=simdi+y;while(i>0&&i<li.length-1&&!li[i].classList.contains('dur'))i+=y;git(i)};
+let bekle=0;
+liste.addEventListener('scroll',()=>{if(bekle||!B)return;bekle=requestAnimationFrame(()=>{
+ bekle=0; if(!B)return; let en=0,fark=1e9;
+ li.forEach((e,i)=>{
+  if(kayit.mod==='dikey'){if(e.offsetTop-liste.offsetTop<=liste.scrollTop+liste.clientHeight/2)en=i}
+  else if(e.classList.contains('dur')){const f=Math.abs(e.offsetLeft-liste.offsetLeft-liste.scrollLeft);if(f<fark){fark=f;en=i}}
+ });
+ if(en!==simdi){simdi=en;yaz()}
+})},{passive:true});
+
+function ac(no){
+ B=BOLUM.find(b=>b.no===no); const s=BOLUM.find(b=>b.no===no+1);
+ $('ana').hidden=true; $('oku').hidden=false; $('oku').classList.remove('sade');
+ $('secBolum').value=no; $('secMod').value=kayit.mod; $('kaydirac').max=B.son;
+ liste.innerHTML=Array.from({length:B.son+1},(_,i)=>`<li><img data-src="sayfa/${no}-${iki(i)}.webp" width="1400" height="2100" alt="${no}. bölüm, ${yerAdi(i)}"></li>`).join('')
+  +`<li><div><h2>${no}. bölüm bitti</h2>${s?`<img src="gorsel/kapak-${s.no}.webp" width="480" height="720" alt=""><p>${s.no}. bölüm: ${s.ad}</p>`:'<p>Sıradaki bölüm çiziliyor.</p>'}<div class="dugmeler">${s?`<a class="dugme" href="#bolum-${s.no}">Sonraki bölüm</a>`:''}<a class="dugme bos" href="#bolumler">Bölüm listesi</a></div></div></li>`;
+ li=[...liste.children]; duzen(); git(kayit.yer[no]||0); liste.focus({preventScroll:true});
+}
+function yol(){
+ const m=location.hash.match(/^#bolum-(\d+)$/), no=m&&+m[1];
+ if(no&&BOLUM.some(b=>b.no===no))return ac(no);
+ const okuyordu=!!B; B=null; $('oku').hidden=true; $('ana').hidden=false; anaCiz();
+ if(location.hash==='#bolumler')$('bolumler').scrollIntoView(); else if(okuyordu)scrollTo(0,0);
+}
+addEventListener('hashchange',yol);
+
+$('secBolum').innerHTML=BOLUM.map(b=>`<option value="${b.no}">${b.no}. ${b.ad}</option>`).join('');
+$('secBolum').onchange=e=>{location.hash='bolum-'+e.target.value};
+$('secMod').onchange=e=>{const i=simdi;kayit.mod=e.target.value;duzen();git(i);liste.focus({preventScroll:true})};
+$('buyut').onclick=e=>{const b=e.currentTarget,a=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',a);const i=simdi;duzen();git(i)};
+$('onceki').onclick=()=>adim(-1); $('sonraki').onclick=()=>adim(1);
+$('kaydirac').oninput=e=>git(+e.target.value);
+$('sirala').onclick=()=>{ters=!ters;anaCiz()};
+if(!document.fullscreenEnabled)$('tamEkran').hidden=true;
+const tamEkran=()=>{const s=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();s?.catch(()=>{$('tamEkran').hidden=true})};
+$('tamEkran').onclick=tamEkran;
+document.addEventListener('fullscreenchange',()=>{$('tamEkran').textContent=document.fullscreenElement?'Ekrandan çık':'Tam ekran'});
+addEventListener('resize',()=>{if(B)git(simdi)});
+
+// sayfanın sağına dokun: ileri, soluna: geri, ortasına: çubukları gizle
+liste.onclick=e=>{
+ if(e.target.closest('a,button'))return;
+ const x=e.clientX/innerWidth, duz=kayit.mod!=='dikey'&&!liste.classList.contains('buyuk');
+ if(duz&&x<.3)return adim(-1); if(duz&&x>.7)return adim(1);
+ $('oku').classList.toggle('sade'); git(simdi);
+};
+addEventListener('keydown',e=>{
+ if(!B||e.ctrlKey||e.metaKey||e.altKey||e.target.closest('select,input'))return;
+ const dikey=kayit.mod==='dikey', k=e.key;
+ if(k==='ArrowRight'||(k===' '&&!dikey&&e.target===liste))adim(1);
+ else if(k==='ArrowLeft')adim(-1);
+ else if(k==='Home')git(0); else if(k==='End')git(B.son);
+ else if(k==='f'||k==='F'){if(document.fullscreenEnabled)tamEkran()}
+ else if(k==='Escape'&&$('oku').classList.contains('sade')){$('oku').classList.remove('sade');git(simdi)}
+ else return;
+ e.preventDefault();
+});
+yol();
+}
+</script>
+</body>
+</html>
