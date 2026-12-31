@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>İhya çizgi roman</title>
-<meta name="claude:search" content="İhya adlı Türkçe siyah beyaz çizgi romanın okuma sitesi. Bölüm listesinden bir bölüm seçilir ve sayfalar tek sayfa, çift sayfa ya da aşağı kaydırarak okunur; kalınan yer hatırlanır. Siyah gökyüzü ve beyaz deniz çizimli bir giriş, kapaklı bölüm listesi ve koyu bir okuma ekranı vardır. Çizgi roman okuyucu, çizgi roman sitesi, webtoon okuma sayfası.">
+<meta name="claude:search" content="İhya adlı siyah beyaz çizgi romanın okuma sitesi; Türkçe, İngilizce, Almanca, Fransızca ve İspanyolca okunur. Her sezonun kendi sayfası vardır. Bölüm listesinden bir bölüm seçilir ve sayfalar tek sayfa, çift sayfa ya da aşağı kaydırarak okunur; kalınan yer hatırlanır. Siyah gökyüzü ve beyaz deniz çizimli bir giriş, kapaklı bölüm listesi ve koyu bir okuma ekranı vardır. Çizgi roman okuyucu, çizgi roman sitesi, webtoon okuma sayfası.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap">
 <style>
@@ -37,20 +37,31 @@ button,select{font:inherit;color:inherit}
 .dugme.bos{background:#fff;color:#000}
 .dugme.bos:hover{background:#000;color:#fff;border-color:#000}
 
+.ust{background:#000;color:#fff}
+.ust .ic{display:flex;align-items:center;gap:4px 24px;min-height:56px}
+.ust a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#d6d6d6}
+.ust a:hover,.ust a[aria-current]{color:#fff;text-decoration:underline;text-underline-offset:6px}
+.ust .ic>a{font-weight:700;color:#fff}
+.ust select{margin-left:auto;min-height:44px;padding:0 10px;background:#000;color:#fff;border:1px solid #4a4a4a;border-radius:0;cursor:pointer}
+.ust select:hover{border-color:#fff}
 .liste{border-top:2px solid #000;padding-block:32px 56px}
 .liste header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:8px}
 h2{font-size:28px;line-height:1.1}
 .sira{min-height:44px;padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-#bolumListe{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
-#bolumListe a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding-block:20px;border-bottom:1px solid var(--cizgi);text-decoration:none;height:100%}
-#bolumListe img{width:112px;height:168px}
-#bolumListe h3{font-size:20px;line-height:1.2;margin-top:2px}
-#bolumListe a:hover h3{text-decoration:underline;text-underline-offset:4px}
-#bolumListe p{margin-top:8px}
-#bolumListe small{display:block;font-size:14px;color:var(--gri)}
-#bolumListe .durum{margin-top:10px}
-#bolumListe .suruyor{color:var(--kirmizi);font-weight:700}
-.siradaki{margin-top:24px;color:var(--gri)}
+.satirlar{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+.satirlar a{display:grid;grid-template-columns:112px minmax(0,1fr);gap:20px;padding-block:20px;border-bottom:1px solid var(--cizgi);text-decoration:none;height:100%}
+.satirlar img{width:112px;height:168px}
+.satirlar h3{font-size:20px;line-height:1.2;margin-top:2px}
+.satirlar a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.satirlar p{margin-top:8px}
+.satirlar small{display:block;font-size:14px;color:var(--gri)}
+.satirlar .durum{margin-top:10px}
+.satirlar .suruyor{color:var(--kirmizi);font-weight:700}
+.sezonBas{padding-block:40px 28px}
+.sezonBas h1{font-size:36px;line-height:1.1}
+.sezonBas p{max-width:56ch;margin-top:12px;font-size:17px}
+.sezonBas small{display:block;margin-top:8px;font-size:15px;color:var(--gri)}
+.gecis{margin-top:32px}
 .alt{background:#000;color:#d6d6d6;padding-block:28px}
 .alt .ic{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px}
 
@@ -103,7 +114,7 @@ h2{font-size:28px;line-height:1.1}
  .gok{background:linear-gradient(#000 50%,#fff 50%)}
  .giris .resim{width:min(100%,440px);margin-inline:auto}
  .ozet{padding:20px 16px 36px;max-width:600px;margin-inline:auto}
- #bolumListe{grid-template-columns:minmax(0,1fr)}
+ .satirlar{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:861px){.gok{display:contents}}
 @media(max-width:700px){
@@ -111,6 +122,9 @@ h2{font-size:28px;line-height:1.1}
  .cubuk{padding:6px 8px;gap:6px}
  .cubuk a,.cubuk button,.cubuk select{padding:0 9px}
  .cubuk .bosluk{display:none}
+ .ust .ic{gap:4px 12px}
+ .ust a{white-space:nowrap;font-size:15px}
+ .ust select{padding:0 4px;font-size:15px}
  #secBolum{flex:1 1 0}
  #secMod{width:112px}
 }
@@ -118,83 +132,110 @@ h2{font-size:28px;line-height:1.1}
 </head>
 <body>
 
+<nav class="ust" id="ust"><div class="ic"><a href="#">İhya</a><span id="sezonBag" style="display:contents"></span><select id="secDil"></select></div></nav>
+
 <div id="ana">
  <section class="giris"><div class="ic">
   <div class="ad">
    <h1><img src="gorsel/ihya.webp" width="640" height="360" alt="İhya"><img src="gorsel/ihya-osmanlica.webp" width="390" height="290" alt="احیا"></h1>
-   <p>Siyah beyaz çizgi roman. <span id="toplam"></span></p>
+   <p><span data-m="alt"></span> <span id="toplam"></span></p>
+   <p data-m="anlam" id="anlam"></p>
   </div>
-  <div class="gok"><img class="resim" src="gorsel/giris.webp" width="1248" height="1572" alt="Ayın önünde, denizin içinde gözleri kapalı bir kadın. Kıyıdaki bankta sırtı dönük bir adam oturuyor."></div>
+  <div class="gok"><img class="resim" id="girisResmi" src="gorsel/giris.webp" width="1248" height="1572" alt=""></div>
   <div class="ozet">
-   <p>Her sabah yedide aynı alarm, aynı yol, aynı masa. Onu bekleyen kimse yok. Bir gece rüyasında bir kadın görür ve onu yeniden görebilmek için uykuya sığınır. Adını, geçmişini, kim olduğunu aradıkça yolu çok eski bir hikâyeye çıkar.</p>
-   <div class="dugmeler"><a class="dugme" id="basla" href="#bolum-1">Okumaya başla</a><a class="dugme bos" href="#bolumler">Bölümler</a></div>
+   <p data-m="ozet"></p>
+   <div class="dugmeler"><a class="dugme" id="basla" href="#bolum-1"></a></div>
   </div>
  </div></section>
-
- <section class="liste" id="bolumler"><div class="ic">
-  <header><h2>Bölümler</h2><button class="sira" id="sirala" type="button">Son bölüm üstte</button></header>
-  <ol id="bolumListe"></ol>
-  <p class="siradaki">Sıradaki: 5. bölüm, On Bir Dakika. Çiziliyor.</p>
+ <section class="liste" id="sezonlar"><div class="ic">
+  <header><h2 data-m="sezonlar"></h2></header>
+  <ol class="satirlar" id="sezonListe"></ol>
  </div></section>
-
- <footer class="alt"><div class="ic"><span>İhya soldan sağa okunur.</span><span>Kaldığın yer bu tarayıcıda saklanır.</span></div></footer>
 </div>
+
+<div id="sezon" hidden>
+ <div class="ic sezonBas"><h1 id="sezonAd"></h1><p id="sezonOzet"></p><small id="sezonDurum"></small></div>
+ <section class="liste"><div class="ic">
+  <header><h2 id="sezonSayi"></h2><button class="sira" id="sirala" type="button"></button></header>
+  <ol class="satirlar" id="bolumListe"></ol>
+  <p class="gecis" id="gecis"></p>
+ </div></section>
+</div>
+
+<footer class="alt" id="altlik"><div class="ic"><span data-m="yon"></span><span data-m="sakla"></span></div></footer>
 
 <main id="oku" hidden>
  <div class="cubuk">
-  <a href="#bolumler" aria-label="Bölüm listesine dön">Geri</a>
-  <select id="secBolum" aria-label="Bölüm seç"></select>
+  <a id="geri" href="#sezon-1" data-m="geri" data-e="geriEtiket"></a>
+  <select id="secBolum" data-e="bolumSec"></select>
   <span class="bosluk"></span>
-  <select id="secMod" aria-label="Okuma biçimi"><option value="tek">Tek sayfa</option><option value="cift">Çift sayfa</option><option value="dikey">Aşağı kaydır</option></select>
-  <button id="buyut" type="button" aria-pressed="false">Büyüt</button>
-  <button id="tamEkran" class="genis" type="button">Tam ekran</button>
+  <select id="secDil2" class="genis" data-e="dil"></select>
+  <select id="secMod" data-e="okumaBicimi"><option value="tek" data-m="tek"></option><option value="cift" data-m="cift"></option><option value="dikey" data-m="dikey"></option></select>
+  <button id="buyut" type="button" aria-pressed="false" data-m="buyut"></button>
+  <button id="tamEkran" class="genis" type="button" data-m="tamEkran"></button>
  </div>
- <ol id="sayfalar" tabindex="0" aria-label="Sayfalar"></ol>
+ <ol id="sayfalar" tabindex="0" data-e="sayfalar"></ol>
  <div class="cubuk">
-  <button id="onceki" type="button">Önceki</button>
-  <input id="kaydirac" type="range" min="0" value="0" aria-label="Sayfaya git">
+  <button id="onceki" type="button" data-m="onceki"></button>
+  <input id="kaydirac" type="range" min="0" value="0" data-e="sayfayaGit">
   <span id="kac" aria-live="polite"></span>
-  <button id="sonraki" type="button">Sonraki</button>
+  <button id="sonraki" type="button" data-m="sonraki"></button>
  </div>
 </main>
 
 <script>
 {
-// Yeni bölüm eklemek için buraya satır ekle; son: kapaktan sonraki sayfa sayısı
-const BOLUM=[
- {no:1,ad:'Beni Bekleyen Yok',son:32,ozet:'Her günü aynı geçen bir adam, rüyasında gördüğü kadının izini sürmeye başlar.'},
- {no:2,ad:'Bölük Pörçük',son:23,ozet:'Rüyalar geri döner. Ama kadın her seferinde biraz daha unutmuştur.'},
- {no:3,ad:'Siyah Mürekkep',son:22,ozet:'Haritada olmayan bir sokak ve yüz yıldır kimsenin sormadığı bir kitap.'},
- {no:4,ad:'Tek Gözlüler',son:20,ozet:'Kitabın açıldığını fark edenler vardır. Yüzleri yoktur, tek gözleri vardır.'},
- {no:5,ad:'On Bir Dakika',son:19,ozet:'Bir mum yandığı sürece aynada kalabilir. Her mumun da bir bedeli vardır.'},
- {no:6,ad:'Komşu',son:24,ozet:'Karşı daireden bir tencere çorba gelir. Komşunun bir eli hep cebindedir.'},
- {no:7,ad:'Sekiz Parça',son:26,ozet:'Kitap ondan sekiz parça ister. Her buluşunda rüyadan bir şey eksilir.'},
- {no:8,ad:'Azalan Şafak',son:25,ozet:'Kitapsız geçen bir gece. Sabaha karşı Şafak ona ilk kez bir yabancı gibi bakar.'},
- {no:9,ad:'Taşın Altı',son:23,ozet:'Mezar taşının altında bir kutu vardır. İçindeki yazıyı bir yerden tanır.'},
- {no:10,ad:'Meclis',son:24,ozet:'Tek gözlüler toplanır. Kimi kitabı yakmak ister, kimi okutmak.'},
- {no:11,ad:'Üçüncü Bab',son:25,ozet:'Ay tutulur. Yahya kapıyı kilitler ve son babı okumaya oturur.'},
- {no:12,ad:'Yine mi Yaptın?',son:25,ozet:'Şafak geri döner. Bedelin ne olduğu sabah anlaşılır. Birinci sezonun sonu.'},
- {no:13,ad:"Şafak'ın Günü",son:26,ozet:'Bölüm onun gözünden. Bugünkü İstanbul, bir çaycı ve kimi beklediğini bilmeyen bir kadın.'},
- {no:14,ad:'Görünmeyen',son:24,ozet:'Adını duyan yok, yüzünü gören yok. Bir başlık uzatıyorlar, altı çok sessiz.'}
-];
+// site-hazirla.py doldurur: SAYFA kapaktan sonraki sayfa sayıları, METIN beş dilin yazıları
+const SAYFA=[32, 23, 22, 20, 19, 24, 26, 25, 23, 24, 25, 25, 26, 24], METIN={"tr":{"baslik":"İhya çizgi roman","alt":"Siyah beyaz çizgi roman.","anlam":"İhya: yeniden hayat vermek.","toplam":"{b} bölüm, {s} sayfa.","ozet":"Her sabah yedide aynı alarm, aynı yol, aynı masa. Onu bekleyen kimse yok. Bir gece rüyasında bir kadın görür ve onu yeniden görebilmek için uykuya sığınır. Adını, geçmişini, kim olduğunu aradıkça yolu çok eski bir hikâyeye çıkar.","girisResmi":"Ayın önünde, denizin içinde gözleri kapalı bir kadın. Kıyıdaki bankta sırtı dönük bir adam oturuyor.","basla":"Okumaya başla","sezonlar":"Sezonlar","sezon":"{n}. sezon","sezon1Ad":"Uyku","sezon1Ozet":"Bir adam, rüyasındaki kadını geri getirmek için her şeyini verir. Karanlığa iniş.","sezon2Ad":"Uyanış","sezon2Ozet":"Kadın uyanıktır, adam görünmez. Dağılan ne varsa birer birer toplanacak.","tamamlandi":"Tamamlandı","suruyor":"Sürüyor","sonUstte":"Son bölüm üstte","ilkUstte":"İlk bölüm üstte","devam":"Devam et: {b}. bölüm, {y}","oku":"{b}. bölümü oku","sayfa":"sayfa {n}","kapak":"kapak","okundu":"Okundu","kaldiginYer":"Kaldığın yer: {y}","bolumSayfa":"{b}. bölüm, {s} sayfa","bolumNo":"{b}. bölüm","geri":"Geri","geriEtiket":"Bölüm listesine dön","bolumSec":"Bölüm seç","dil":"Dil","okumaBicimi":"Okuma biçimi","tek":"Tek sayfa","cift":"Çift sayfa","dikey":"Aşağı kaydır","buyut":"Büyüt","tamEkran":"Tam ekran","ekrandanCik":"Ekrandan çık","sayfalar":"Sayfalar","onceki":"Önceki","sonraki":"Sonraki","sayfayaGit":"Sayfaya git","Kapak":"Kapak","bitti":"Bitti","hata":"Sayfa yüklenemedi. Yeniden dene","bolumBitti":"{b}. bölüm bitti","sezonBitti":"{n}. sezon bitti","sonrakiBolum":"Sonraki bölüm","sezonaGec":"{n}. sezona geç","bolumListesi":"Bölüm listesi","ciziliyor":"Sıradaki bölüm çiziliyor.","yon":"İhya soldan sağa okunur.","sakla":"Kaldığın yer bu tarayıcıda saklanır.","bolumler":[["Beni Bekleyen Yok","Her günü aynı geçen bir adam, rüyasında gördüğü kadının izini sürmeye başlar."],["Bölük Pörçük","Rüyalar geri döner. Ama kadın her seferinde biraz daha unutmuştur."],["Siyah Mürekkep","Haritada olmayan bir sokak ve yüz yıldır kimsenin sormadığı bir kitap."],["Tek Gözlüler","Kitabın açıldığını fark edenler vardır. Yüzleri yoktur, tek gözleri vardır."],["On Bir Dakika","Bir mum yandığı sürece aynada kalabilir. Her mumun da bir bedeli vardır."],["Komşu","Karşı daireden bir tencere çorba gelir. Komşunun bir eli hep cebindedir."],["Sekiz Parça","Kitap ondan sekiz parça ister. Her buluşunda rüyadan bir şey eksilir."],["Azalan Şafak","Kitapsız geçen bir gece. Sabaha karşı Şafak ona ilk kez bir yabancı gibi bakar."],["Taşın Altı","Mezar taşının altında bir kutu vardır. İçindeki yazıyı bir yerden tanır."],["Meclis","Tek gözlüler toplanır. Kimi kitabı yakmak ister, kimi okutmak."],["Üçüncü Bab","Ay tutulur. Adam kapıyı kilitler ve son babı okumaya oturur."],["Yine mi Yaptın?","Şafak geri döner. Bedelin ne olduğu sabah anlaşılır."],["Şafak'ın Günü","Bölüm onun gözünden. Bugünkü İstanbul, bir çaycı ve kimi beklediğini bilmeyen bir kadın."],["Görünmeyen","Adını duyan yok, yüzünü gören yok. Bir başlık uzatıyorlar, altı çok sessiz."]]},"en":{"baslik":"İhya, a comic","alt":"A black and white comic.","anlam":"İhya is Turkish: to bring back to life.","toplam":"{b} chapters, {s} pages.","ozet":"Every morning at seven the same alarm, the same way to work, the same desk. No one is waiting for him. One night he dreams of a woman, and to see her again he takes refuge in sleep. The more he searches for her name, her past, who she is, the further he is led into a very old story.","girisResmi":"A woman with closed eyes standing in the sea in front of the moon. On the shore a man sits on a bench with his back to us.","basla":"Start reading","sezonlar":"Seasons","sezon":"Season {n}","sezon1Ad":"Sleep","sezon1Ozet":"A man gives everything he has to bring back the woman in his dreams. The way down into the dark.","sezon2Ad":"Waking","sezon2Ozet":"She is awake and he is unseen. What was scattered will be gathered again, piece by piece.","tamamlandi":"Complete","suruyor":"Ongoing","sonUstte":"Latest first","ilkUstte":"Oldest first","devam":"Continue: chapter {b}, {y}","oku":"Read chapter {b}","sayfa":"page {n}","kapak":"cover","okundu":"Read","kaldiginYer":"You stopped at: {y}","bolumSayfa":"Chapter {b}, {s} pages","bolumNo":"Chapter {b}","geri":"Back","geriEtiket":"Back to the chapter list","bolumSec":"Choose a chapter","dil":"Language","okumaBicimi":"Reading mode","tek":"Single page","cift":"Two pages","dikey":"Scroll down","buyut":"Enlarge","tamEkran":"Full screen","ekrandanCik":"Exit full screen","sayfalar":"Pages","onceki":"Previous","sonraki":"Next","sayfayaGit":"Go to page","Kapak":"Cover","bitti":"End","hata":"The page could not be loaded. Try again","bolumBitti":"End of chapter {b}","sezonBitti":"End of season {n}","sonrakiBolum":"Next chapter","sezonaGec":"Go to season {n}","bolumListesi":"Chapter list","ciziliyor":"The next chapter is being drawn.","yon":"İhya reads from left to right.","sakla":"Your place is saved in this browser.","bolumler":[["No One Waits for Me","A man whose days are all the same begins to follow a woman he saw in a dream."],["In Pieces","The dreams come back. But each time she has forgotten a little more."],["Black Ink","A street on no map, and a book nobody has asked for in a hundred years."],["The One-Eyed","Some have noticed that the book is open. They have no faces, only a single eye."],["Eleven Minutes","As long as a candle burns she can stay in the mirror. And every candle has its price."],["The Neighbor","A pot of soup arrives from across the hall. The neighbor always keeps one hand in his pocket."],["Eight Pieces","The book wants eight pieces from him. With every find, something goes missing from the dream."],["Fading Şafak","One night without the book. Toward morning Şafak looks at him for the first time as if he were a stranger."],["Under the Stone","There is a box under the gravestone. He knows the handwriting inside from somewhere."],["The Council","The one-eyed gather. Some want to burn the book, some want it read."],["The Third Rite","The moon goes dark. He locks the door and sits down to read the last rite."],["You Did It Again?","Şafak returns. In the morning it becomes clear what the price was."],["Şafak's Day","The chapter through her eyes. Istanbul today, a tea house, and a woman who doesn't know whom she is waiting for."],["Unseen","Nobody hears his name, nobody sees his face. They hold out a hood to him, and it is very quiet underneath."]]},"de":{"baslik":"İhya, ein Comic","alt":"Ein Comic in Schwarz-Weiß.","anlam":"İhya ist Türkisch: wieder zum Leben erwecken.","toplam":"{b} Kapitel, {s} Seiten.","ozet":"Jeden Morgen um sieben derselbe Wecker, derselbe Weg, derselbe Schreibtisch. Niemand wartet auf ihn. Eines Nachts träumt er von einer Frau, und um sie wiederzusehen, flüchtet er in den Schlaf. Je mehr er nach ihrem Namen sucht, nach ihrer Vergangenheit, danach, wer sie ist, desto tiefer gerät er in eine sehr alte Geschichte.","girisResmi":"Eine Frau mit geschlossenen Augen steht im Meer vor dem Mond. Am Ufer sitzt ein Mann auf einer Bank, mit dem Rücken zu uns.","basla":"Jetzt lesen","sezonlar":"Staffeln","sezon":"Staffel {n}","sezon1Ad":"Schlaf","sezon1Ozet":"Ein Mann gibt alles, was er hat, um die Frau aus seinen Träumen zurückzuholen. Der Weg hinab ins Dunkel.","sezon2Ad":"Erwachen","sezon2Ozet":"Sie ist wach, und ihn sieht keiner mehr. Was verstreut wurde, wird Stück für Stück wieder gesammelt.","tamamlandi":"Abgeschlossen","suruyor":"Läuft","sonUstte":"Neueste zuerst","ilkUstte":"Älteste zuerst","devam":"Weiterlesen: Kapitel {b}, {y}","oku":"Kapitel {b} lesen","sayfa":"Seite {n}","kapak":"Titelbild","okundu":"Gelesen","kaldiginYer":"Du warst bei: {y}","bolumSayfa":"Kapitel {b}, {s} Seiten","bolumNo":"Kapitel {b}","geri":"Zurück","geriEtiket":"Zurück zur Kapitelliste","bolumSec":"Kapitel wählen","dil":"Sprache","okumaBicimi":"Leseansicht","tek":"Einzelseite","cift":"Doppelseite","dikey":"Scrollen","buyut":"Vergrößern","tamEkran":"Vollbild","ekrandanCik":"Vollbild beenden","sayfalar":"Seiten","onceki":"Vorherige","sonraki":"Nächste","sayfayaGit":"Zur Seite","Kapak":"Titelbild","bitti":"Ende","hata":"Die Seite konnte nicht geladen werden. Noch einmal versuchen","bolumBitti":"Ende von Kapitel {b}","sezonBitti":"Ende von Staffel {n}","sonrakiBolum":"Nächstes Kapitel","sezonaGec":"Zu Staffel {n}","bolumListesi":"Kapitelliste","ciziliyor":"Das nächste Kapitel wird gerade gezeichnet.","yon":"İhya liest man von links nach rechts.","sakla":"Deine Lesestelle wird in diesem Browser gespeichert.","bolumler":[["Niemand wartet auf mich","Ein Mann, bei dem ein Tag wie der andere ist, folgt der Spur einer Frau, die er im Traum gesehen hat."],["In Stücken","Die Träume kommen wieder. Doch jedes Mal hat sie ein wenig mehr vergessen."],["Schwarze Tinte","Eine Gasse, die auf keiner Karte steht, und ein Buch, nach dem seit hundert Jahren keiner gefragt hat."],["Die Einäugigen","Manche haben bemerkt, dass das Buch offen ist. Sie haben kein Gesicht, nur ein einziges Auge."],["Elf Minuten","Solange eine Kerze brennt, kann sie im Spiegel bleiben. Und jede Kerze hat ihren Preis."],["Der Nachbar","Von gegenüber kommt ein Topf Suppe. Der Nachbar hat eine Hand immer in der Tasche."],["Acht Stücke","Das Buch verlangt acht Stücke von ihm. Mit jedem Fund fehlt etwas im Traum."],["Şafak wird weniger","Eine Nacht ohne das Buch. Gegen Morgen sieht Şafak ihn zum ersten Mal an wie einen Fremden."],["Unter dem Stein","Unter dem Grabstein liegt eine Kiste. Die Handschrift darin kennt er irgendwoher."],["Der Rat","Die Einäugigen versammeln sich. Die einen wollen das Buch verbrennen, die anderen wollen, dass es gelesen wird."],["Der dritte Ritus","Der Mond wird dunkel. Er schließt die Tür ab und setzt sich hin, um den letzten Ritus zu lesen."],["Du hast es wieder getan?","Şafak kehrt zurück. Am Morgen zeigt sich, was der Preis war."],["Şafaks Tag","Das Kapitel aus ihrer Sicht. Istanbul heute, eine Teestube und eine Frau, die nicht weiß, auf wen sie wartet."],["Ungesehen","Keiner hört seinen Namen, keiner sieht sein Gesicht. Sie halten ihm eine Kapuze hin, und darunter ist es sehr still."]]},"fr":{"baslik":"İhya, bande dessinée","alt":"Une bande dessinée en noir et blanc.","anlam":"İhya, en turc : ramener à la vie.","toplam":"{b} chapitres, {s} pages.","ozet":"Chaque matin à sept heures, le même réveil, le même trajet, le même bureau. Personne ne l’attend. Une nuit, il rêve d’une femme et, pour la revoir, il se réfugie dans le sommeil. Plus il cherche son nom, son passé, qui elle est, plus son chemin le mène vers une très vieille histoire.","girisResmi":"Une femme aux yeux fermés, debout dans la mer devant la lune. Sur le rivage, un homme assis sur un banc nous tourne le dos.","basla":"Commencer la lecture","sezonlar":"Saisons","sezon":"Saison {n}","sezon1Ad":"Sommeil","sezon1Ozet":"Un homme donne tout ce qu’il a pour ramener la femme de ses rêves. La descente dans le noir.","sezon2Ad":"Éveil","sezon2Ozet":"Elle est éveillée, lui est invisible. Tout ce qui s’est dispersé sera rassemblé, morceau par morceau.","tamamlandi":"Terminée","suruyor":"En cours","sonUstte":"Derniers d’abord","ilkUstte":"Premiers d’abord","devam":"Continuer : chapitre {b}, {y}","oku":"Lire le chapitre {b}","sayfa":"page {n}","kapak":"couverture","okundu":"Lu","kaldiginYer":"Vous en étiez à : {y}","bolumSayfa":"Chapitre {b}, {s} pages","bolumNo":"Chapitre {b}","geri":"Retour","geriEtiket":"Retour à la liste des chapitres","bolumSec":"Choisir un chapitre","dil":"Langue","okumaBicimi":"Mode de lecture","tek":"Une page","cift":"Deux pages","dikey":"Défilement","buyut":"Agrandir","tamEkran":"Plein écran","ekrandanCik":"Quitter le plein écran","sayfalar":"Pages","onceki":"Précédent","sonraki":"Suivant","sayfayaGit":"Aller à la page","Kapak":"Couverture","bitti":"Fin","hata":"La page n’a pas pu être chargée. Réessayer","bolumBitti":"Fin du chapitre {b}","sezonBitti":"Fin de la saison {n}","sonrakiBolum":"Chapitre suivant","sezonaGec":"Passer à la saison {n}","bolumListesi":"Liste des chapitres","ciziliyor":"Le prochain chapitre est en cours de dessin.","yon":"İhya se lit de gauche à droite.","sakla":"Votre page est enregistrée dans ce navigateur.","bolumler":[["Personne ne m’attend","Un homme dont tous les jours se ressemblent se met à suivre la trace d’une femme vue en rêve."],["En morceaux","Les rêves reviennent. Mais chaque fois, elle a oublié un peu plus."],["Encre noire","Une rue absente des plans, et un livre que personne n’a demandé depuis cent ans."],["Les Borgnes","Certains ont remarqué que le livre est ouvert. Ils n’ont pas de visage, juste un œil."],["Onze minutes","Tant qu’une bougie brûle, elle peut rester dans le miroir. Et chaque bougie a son prix."],["Le voisin","Une marmite de soupe arrive de l’appartement d’en face. Le voisin garde toujours une main dans sa poche."],["Huit morceaux","Le livre lui réclame huit morceaux. À chaque trouvaille, quelque chose manque au rêve."],["Şafak s’efface","Une nuit sans le livre. Au petit matin, Şafak le regarde pour la première fois comme un inconnu."],["Sous la pierre","Il y a une boîte sous la pierre tombale. L’écriture, à l’intérieur, lui dit quelque chose."],["Le Conseil","Les Borgnes se réunissent. Les uns veulent brûler le livre, les autres le faire lire."],["Le troisième rite","La lune s’éteint. Il ferme la porte à clé et s’assied pour lire le dernier rite."],["Tu as recommencé ?","Şafak revient. Au matin, on comprend quel était le prix."],["La journée de Şafak","Le chapitre vu par elle. L’Istanbul d’aujourd’hui, un salon de thé, et une femme qui ne sait pas qui elle attend."],["Invisible","Personne n’entend son nom, personne ne voit son visage. On lui tend une capuche. Dessous, tout est silencieux."]]},"es":{"baslik":"İhya, un cómic","alt":"Un cómic en blanco y negro.","anlam":"İhya es turco: devolver a la vida.","toplam":"{b} capítulos, {s} páginas.","ozet":"Cada mañana a las siete, la misma alarma, el mismo camino, la misma mesa. Nadie lo espera. Una noche sueña con una mujer y, para volver a verla, se refugia en el sueño. Cuanto más busca su nombre, su pasado, quién es él, más se adentra en una historia muy antigua.","girisResmi":"Una mujer con los ojos cerrados, de pie en el mar ante la luna. En la orilla, un hombre sentado en un banco, de espaldas.","basla":"Empezar a leer","sezonlar":"Temporadas","sezon":"Temporada {n}","sezon1Ad":"El sueño","sezon1Ozet":"Un hombre lo da todo por traer de vuelta a la mujer de su sueño. El descenso a la oscuridad.","sezon2Ad":"El despertar","sezon2Ozet":"Ella está despierta y a él nadie lo ve. Lo que se dispersó volverá a reunirse, pieza a pieza.","tamamlandi":"Completa","suruyor":"En curso","sonUstte":"Recientes primero","ilkUstte":"Antiguos primero","devam":"Continuar: capítulo {b}, {y}","oku":"Leer el capítulo {b}","sayfa":"página {n}","kapak":"portada","okundu":"Leído","kaldiginYer":"Te quedaste en: {y}","bolumSayfa":"Capítulo {b}, {s} páginas","bolumNo":"Capítulo {b}","geri":"Volver","geriEtiket":"Volver a la lista de capítulos","bolumSec":"Elegir capítulo","dil":"Idioma","okumaBicimi":"Modo de lectura","tek":"Una página","cift":"Dos páginas","dikey":"Vertical","buyut":"Ampliar","tamEkran":"Pantalla completa","ekrandanCik":"Salir de pantalla completa","sayfalar":"Páginas","onceki":"Anterior","sonraki":"Siguiente","sayfayaGit":"Ir a la página","Kapak":"Portada","bitti":"Fin","hata":"No se pudo cargar la página. Inténtalo de nuevo","bolumBitti":"Fin del capítulo {b}","sezonBitti":"Fin de la temporada {n}","sonrakiBolum":"Capítulo siguiente","sezonaGec":"Ir a la temporada {n}","bolumListesi":"Lista de capítulos","ciziliyor":"El próximo capítulo se está dibujando.","yon":"İhya se lee de izquierda a derecha.","sakla":"Tu página se guarda en este navegador.","bolumler":[["Nadie me espera","Un hombre cuyos días son todos iguales empieza a seguir el rastro de una mujer que vio en un sueño."],["A retazos","Los sueños vuelven. Pero cada vez ella ha olvidado un poco más."],["Tinta negra","Una calle que no está en el mapa y un libro que nadie pide desde hace cien años."],["Los de un ojo","Algunos han notado que el libro está abierto. No tienen cara, solo un ojo."],["Once minutos","Mientras arda una vela, ella puede quedarse en el espejo. Y cada vela tiene su precio."],["El vecino","De la puerta de enfrente llega una olla de sopa. El vecino lleva siempre una mano en el bolsillo."],["Ocho piezas","El libro le pide ocho piezas. Con cada hallazgo, algo desaparece del sueño."],["Şafak se apaga","Una noche sin el libro. Al amanecer, Şafak lo mira por primera vez como a un extraño."],["Bajo la piedra","Bajo la lápida hay una caja. La letra que encuentra dentro la conoce de algo."],["El Consejo","Los de un ojo se reúnen. Unos quieren quemar el libro, otros quieren que se lea."],["El tercer rito","La luna se oscurece. Él cierra con llave y se sienta a leer el último rito."],["¿Lo hiciste otra vez?","Şafak vuelve. Por la mañana se sabe cuál era el precio."],["El día de Şafak","El capítulo visto por ella. El Estambul de hoy, una casa de té y una mujer que no sabe a quién espera."],["Invisible","Nadie oye su nombre, nadie ve su cara. Le tienden una capucha, y debajo hay mucho silencio."]]}};
+const DIL={tr:'Türkçe',en:'English',de:'Deutsch',fr:'Français',es:'Español'};
+const SEZON=[{no:1,ilk:1,son:12,bitti:true},{no:2,ilk:13,son:SAYFA.length,bitti:false}];
+const sezonu=b=>SEZON.find(s=>b>=s.ilk&&b<=s.son);
 const $=i=>document.getElementById(i), iki=n=>String(n).padStart(2,'0');
 const ANAHTAR='ihya-okuma';
-let kayit={mod:'tek',yer:{},bitti:[],son:0};
+let kayit={mod:'tek',yer:{},bitti:[],son:0,dil:''};
 try{kayit=Object.assign(kayit,JSON.parse(localStorage.getItem(ANAHTAR)||'{}'))}catch{}
 const sakla=()=>{try{localStorage.setItem(ANAHTAR,JSON.stringify(kayit))}catch{}};
-const yerAdi=s=>s?'sayfa '+s:'kapak';
+let dil='tr', M=METIN.tr, BOLUM=[];
+const y=(k,o={})=>M[k].replace(/\{(\w)\}/g,(_,h)=>o[h]);
+const yerAdi=s=>s?y('sayfa',{n:s}):M.kapak;
+const adres=a=>'#'+dil+'/'+a;
+const kacSayfa=s=>BOLUM.filter(b=>sezonu(b.no)===s).reduce((t,b)=>t+b.son+1,0);
 
-let ters=false;
+function dilKur(d){
+ dil=d; M=METIN[d]; BOLUM=SAYFA.map((son,i)=>({no:i+1,son,ad:M.bolumler[i][0],ozet:M.bolumler[i][1]}));
+ document.documentElement.lang=d; document.title=M.baslik;
+ document.querySelectorAll('[data-m]').forEach(e=>{e.textContent=M[e.dataset.m]});
+ document.querySelectorAll('[data-e]').forEach(e=>e.setAttribute('aria-label',M[e.dataset.e]));
+ if(document.fullscreenElement)$('tamEkran').textContent=M.ekrandanCik;
+ $('anlam').hidden=d==='tr'; $('girisResmi').alt=M.girisResmi;
+ $('secDil').setAttribute('aria-label',M.dil); $('secDil').value=$('secDil2').value=d;
+ $('sezonBag').innerHTML=SEZON.map(s=>`<a href="${adres('sezon-'+s.no)}" data-s="${s.no}">${y('sezon',{n:s.no})}</a>`).join('');
+ $('secBolum').innerHTML=SEZON.map(s=>`<optgroup label="${y('sezon',{n:s.no})}">${BOLUM.filter(b=>sezonu(b.no)===s).map(b=>`<option value="${b.no}">${b.no}. ${b.ad}</option>`).join('')}</optgroup>`).join('');
+}
+const kapak=no=>`gorsel/kapak-${no}${dil==='tr'?'':'-'+dil}.webp`;
+const sezonBilgi=s=>`${y('toplam',{b:s.son-s.ilk+1,s:kacSayfa(s)})} ${s.bitti?M.tamamlandi:M.suruyor}.`;
+
 function anaCiz(){
- $('toplam').textContent=`${BOLUM.length} bölüm, ${BOLUM.reduce((t,b)=>t+b.son+1,0)} sayfa.`;
- $('bolumListe').innerHTML=(ters?[...BOLUM].reverse():BOLUM).map(b=>{
-  const s=kayit.yer[b.no], durum=kayit.bitti.includes(b.no)?'<small class="durum">Okundu</small>':s?`<small class="durum suruyor">Kaldığın yer: ${yerAdi(s)}</small>`:'';
-  return `<li><a href="#bolum-${b.no}"><img src="gorsel/kapak-${b.no}.webp" width="480" height="720" alt="" loading="lazy"><div><small>${b.no}. bölüm, ${b.son+1} sayfa</small><h3>${b.ad}</h3><p>${b.ozet}</p>${durum}</div></a></li>`}).join('');
- $('sirala').textContent=ters?'İlk bölüm üstte':'Son bölüm üstte';
+ $('toplam').textContent=y('toplam',{b:BOLUM.length,s:BOLUM.reduce((t,b)=>t+b.son+1,0)});
+ $('sezonListe').innerHTML=SEZON.map(s=>`<li><a href="${adres('sezon-'+s.no)}"><img src="${kapak(s.ilk)}" width="480" height="720" alt=""><div><small>${y('sezon',{n:s.no})}</small><h3>${M['sezon'+s.no+'Ad']}</h3><p>${M['sezon'+s.no+'Ozet']}</p><small class="durum">${sezonBilgi(s)}</small></div></a></li>`).join('');
  let b=BOLUM.find(x=>x.no===kayit.son), d=$('basla');
  if(b&&kayit.bitti.includes(b.no)&&!kayit.yer[b.no]) b=BOLUM.find(x=>x.no===b.no+1);
- d.href='#bolum-'+(b?b.no:1);
- d.textContent=!b?'Okumaya başla':kayit.yer[b.no]?`Devam et: ${b.no}. bölüm, ${yerAdi(kayit.yer[b.no])}`:`${b.no}. bölümü oku`;
+ d.href=adres('bolum-'+(b?b.no:1));
+ d.textContent=!b?M.basla:kayit.yer[b.no]?y('devam',{b:b.no,y:yerAdi(kayit.yer[b.no])}):y('oku',{b:b.no});
+}
+
+let ters=false, S=null;
+function sezonCiz(){
+ const L=BOLUM.filter(b=>sezonu(b.no)===S), o=SEZON.find(s=>s!==S);
+ $('sezonAd').textContent=`${y('sezon',{n:S.no})}${dil==='fr'?'\u00a0':''}: ${M['sezon'+S.no+'Ad']}`;
+ $('sezonOzet').textContent=M['sezon'+S.no+'Ozet'];
+ $('sezonDurum').textContent=S.bitti?M.tamamlandi+'.':M.ciziliyor;
+ $('sezonSayi').textContent=y('toplam',{b:L.length,s:kacSayfa(S)}).replace(/\.$/,'');
+ $('bolumListe').innerHTML=(ters?[...L].reverse():L).map(b=>{
+  const s=kayit.yer[b.no], durum=kayit.bitti.includes(b.no)?`<small class="durum">${M.okundu}</small>`:s?`<small class="durum suruyor">${y('kaldiginYer',{y:yerAdi(s)})}</small>`:'';
+  return `<li><a href="${adres('bolum-'+b.no)}"><img src="${kapak(b.no)}" width="480" height="720" alt="" loading="lazy"><div><small>${y('bolumSayfa',{b:b.no,s:b.son+1})}</small><h3>${b.ad}</h3><p>${b.ozet}</p>${durum}</div></a></li>`}).join('');
+ $('sirala').textContent=ters?M.ilkUstte:M.sonUstte;
+ $('gecis').innerHTML=`<a href="${adres('sezon-'+o.no)}">${y('sezonaGec',{n:o.no})}</a>`;
 }
 
 const liste=$('sayfalar'); let B=null, li=[], simdi=0;
@@ -206,16 +247,20 @@ function duzen(){            // çift sayfada eşleri ve durakları belirler
   e.className=(i>B.son?'son ':'')+(tam?'tam ':i%2?'sol ':'sag ')+(!cift||tam||i%2?'dur':'');
  });
 }
-function yukle(i){for(let j=Math.max(0,i-2);j<=Math.min(B.son,i+4);j++){const g=li[j].querySelector('img');if(g&&!g.src)g.src=g.dataset.src}}
+function getir(g,ek=''){          // Türkçede sayfa tek resim; öbür dillerde yazısız çizim arkada, yazı katmanı önde
+ if(g.dataset.cizim){const a=g.dataset.cizim+ek,p=new Image();p.onerror=()=>hataliysa({target:g});p.onload=()=>{g.style.background=`url("${a}") center/contain no-repeat`};p.src=a}
+ g.src=g.dataset.src+ek;
+}
+function yukle(i){for(let j=Math.max(0,i-2);j<=Math.min(B.son,i+4);j++){const g=li[j].querySelector('img');if(g&&!g.src)getir(g)}}
 function hataliysa(e){
- const g=e.target; if(g.tagName!=='IMG'||!g.dataset.src)return;
- const d=document.createElement('button');d.type='button';d.className='hata';d.textContent='Sayfa yüklenemedi. Yeniden dene';
- d.onclick=o=>{o.stopPropagation();g.hidden=false;g.src=g.dataset.src+'?'+Date.now();d.remove()};g.hidden=true;g.after(d);
+ const g=e.target; if(g.tagName!=='IMG'||!g.dataset.src||g.hidden)return;
+ const d=document.createElement('button');d.type='button';d.className='hata';d.textContent=M.hata;
+ d.onclick=o=>{o.stopPropagation();g.hidden=false;getir(g,'?'+Date.now());d.remove()};g.hidden=true;g.after(d);
 }
 liste.addEventListener('error',hataliysa,true);
 function yaz(){
  const son=simdi>B.son, cift=kayit.mod==='cift'&&li[simdi].classList.contains('sol');
- $('kac').textContent=son?'Bitti':simdi===0?'Kapak':cift?`${simdi}-${simdi+1} / ${B.son}`:`${simdi} / ${B.son}`;
+ $('kac').textContent=son?M.bitti:simdi===0?M.Kapak:cift?`${simdi}-${simdi+1} / ${B.son}`:`${simdi} / ${B.son}`;
  $('kaydirac').value=Math.min(simdi,B.son);
  $('kaydirac').setAttribute('aria-valuetext',$('kac').textContent);
  $('onceki').disabled=simdi===0; $('sonraki').disabled=son;
@@ -243,32 +288,48 @@ liste.addEventListener('scroll',()=>{if(bekle||!B)return;bekle=requestAnimationF
 })},{passive:true});
 
 function ac(no){
- B=BOLUM.find(b=>b.no===no); const s=BOLUM.find(b=>b.no===no+1);
- $('ana').hidden=true; $('oku').hidden=false; $('oku').classList.remove('sade');
+ B=BOLUM.find(b=>b.no===no); const s=BOLUM.find(b=>b.no===no+1), sz=sezonu(no), sezonSonu=sz.bitti&&sz.son===no;
+ for(const i of ['ust','ana','sezon','altlik'])$(i).hidden=true;
+ $('oku').hidden=false; $('oku').classList.remove('sade'); $('geri').href=adres('sezon-'+sz.no);
  $('secBolum').value=no; $('secMod').value=kayit.mod; $('kaydirac').max=B.son;
- liste.innerHTML=Array.from({length:B.son+1},(_,i)=>`<li><img data-src="sayfa/${no}-${iki(i)}.webp" width="1400" height="2100" alt="${no}. bölüm, ${yerAdi(i)}"></li>`).join('')
-  +`<li><div><h2>${no}. bölüm bitti</h2>${s?`<img src="gorsel/kapak-${s.no}.webp" width="480" height="720" alt=""><p>${s.no}. bölüm: ${s.ad}</p>`:'<p>Sıradaki bölüm çiziliyor.</p>'}<div class="dugmeler">${s?`<a class="dugme" href="#bolum-${s.no}">Sonraki bölüm</a>`:''}<a class="dugme bos" href="#bolumler">Bölüm listesi</a></div></div></li>`;
+ const kaynak=i=>{const a=`${no}-${iki(i)}.webp`;return dil==='tr'?`data-src="sayfa/${a}"`:`data-src="yazi/${dil}/${a}" data-cizim="cizim/${a}"`};
+ liste.innerHTML=Array.from({length:B.son+1},(_,i)=>`<li><img ${kaynak(i)} width="1400" height="2100" alt="${y('bolumNo',{b:no})}, ${yerAdi(i)}"></li>`).join('')
+  +`<li><div><h2>${sezonSonu?y('sezonBitti',{n:sz.no}):y('bolumBitti',{b:no})}</h2>${s?`<img src="${kapak(s.no)}" width="480" height="720" alt=""><p>${y('bolumNo',{b:s.no})}${dil==='fr'?'\u00a0':''}: ${s.ad}</p>`:`<p>${M.ciziliyor}</p>`}<div class="dugmeler">${s?`<a class="dugme" href="${adres('bolum-'+s.no)}">${M.sonrakiBolum}</a>`:''}<a class="dugme bos" href="${adres('sezon-'+sz.no)}">${M.bolumListesi}</a></div></div></li>`;
  li=[...liste.children]; duzen(); git(kayit.yer[no]||0); liste.focus({preventScroll:true});
 }
+// adres: #bolum-3 ya da dille #en/bolum-3; dil yazmıyorsa kayıtlı dil, o da yoksa tarayıcının dili
+function ilkDil(){
+ if(METIN[kayit.dil])return kayit.dil;
+ const L=(navigator.languages||[navigator.language||'']).map(x=>x.slice(0,2).toLowerCase());
+ return L.includes('tr')?'tr':L.find(x=>METIN[x])||'en';
+}
+let nerede='';
 function yol(){
- const m=location.hash.match(/^#bolum-(\d+)$/), no=m&&+m[1];
- if(no&&BOLUM.some(b=>b.no===no))return ac(no);
- const okuyordu=!!B; B=null; $('oku').hidden=true; $('ana').hidden=false; anaCiz();
- if(location.hash==='#bolumler')$('bolumler').scrollIntoView(); else if(okuyordu)scrollTo(0,0);
+ const m=location.hash.match(/^#(?:([a-z]{2})(?:\/|$))?(.*)$/)||[], d=METIN[m[1]]?m[1]:ilkDil(), a=m[2]||'';
+ if(d!==dil||!BOLUM.length)dilKur(d);
+ if(kayit.dil!==d&&METIN[m[1]]){kayit.dil=d;sakla()}
+ const [,tur,n]=a.match(/^(bolum|sezon)-(\d+)$/)||[], no=+n;
+ if(tur==='bolum'&&BOLUM.some(b=>b.no===no)){nerede=a;return ac(no)}
+ B=null; S=tur==='sezon'?SEZON.find(s=>s.no===no)||null:null;
+ $('oku').hidden=true; $('ust').hidden=$('altlik').hidden=false; $('ana').hidden=!!S; $('sezon').hidden=!S;
+ $('ust').querySelector('a').href='#'+dil;
+ $('sezonBag').querySelectorAll('a').forEach(e=>S&&+e.dataset.s===S.no?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+ S?sezonCiz():anaCiz();
+ if(nerede!==a)scrollTo(0,0); nerede=a;
 }
 addEventListener('hashchange',yol);
 
-$('secBolum').innerHTML=BOLUM.map(b=>`<option value="${b.no}">${b.no}. ${b.ad}</option>`).join('');
-$('secBolum').onchange=e=>{location.hash='bolum-'+e.target.value};
+for(const i of ['secDil','secDil2']){$(i).innerHTML=Object.entries(DIL).filter(([k])=>METIN[k]).map(([k,a])=>`<option value="${k}" lang="${k}">${a}</option>`).join('');$(i).onchange=e=>{location.hash=e.target.value+(nerede?'/'+nerede:'')}}
+$('secBolum').onchange=e=>{location.hash=adres('bolum-'+e.target.value)};
 $('secMod').onchange=e=>{const i=simdi;kayit.mod=e.target.value;duzen();git(i);liste.focus({preventScroll:true})};
 $('buyut').onclick=e=>{const b=e.currentTarget,a=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',a);const i=simdi;duzen();git(i)};
 $('onceki').onclick=()=>adim(-1); $('sonraki').onclick=()=>adim(1);
 $('kaydirac').oninput=e=>git(+e.target.value);
-$('sirala').onclick=()=>{ters=!ters;anaCiz()};
+$('sirala').onclick=()=>{ters=!ters;sezonCiz()};
 if(!document.fullscreenEnabled)$('tamEkran').hidden=true;
 const tamEkran=()=>{const s=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();s?.catch(()=>{$('tamEkran').hidden=true})};
 $('tamEkran').onclick=tamEkran;
-document.addEventListener('fullscreenchange',()=>{$('tamEkran').textContent=document.fullscreenElement?'Ekrandan çık':'Tam ekran'});
+document.addEventListener('fullscreenchange',()=>{$('tamEkran').textContent=document.fullscreenElement?M.ekrandanCik:M.tamEkran});
 addEventListener('resize',()=>{if(B)git(simdi)});
 
 // sayfanın sağına dokun: ileri, soluna: geri, ortasına: çubukları gizle
